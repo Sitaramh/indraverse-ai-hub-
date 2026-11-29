@@ -126,6 +126,14 @@
       🎥 आपका वीडियो Preview यहाँ दिखाई देगा।
     </div>
     
+<button type="button" onclick="saveProject()">💾 Save My Prompt</button>
+
+<h3>📁 My Projects</h3>
+<div id="projectsList">
+  <p>अभी कोई Project सेव नहीं है।</p>
+</div>
+    
+    
     
 
     <p id="message"></p>
@@ -138,6 +146,81 @@
   </main>
 
   <script>
+    
+function saveProject() {
+  const prompt = document.getElementById("prompt").value.trim();
+
+  if (!prompt) {
+    document.getElementById("message").textContent =
+      "पहले Prompt लिखें या चुनें।";
+    return;
+  }
+
+  let projects = JSON.parse(
+    localStorage.getItem("indraverseProjects") || "[]"
+  );
+
+  projects.push({
+    id: Date.now(),
+    prompt: prompt,
+    date: new Date().toLocaleDateString()
+  });
+
+  localStorage.setItem("indraverseProjects", JSON.stringify(projects));
+
+  document.getElementById("message").textContent =
+    "✅ आपका Prompt सेव हो गया!";
+
+  showProjects();
+}
+
+function showProjects() {
+  const list = document.getElementById("projectsList");
+
+  const projects = JSON.parse(
+    localStorage.getItem("indraverseProjects") || "[]"
+  );
+
+  if (projects.length === 0) {
+    list.innerHTML = "<p>अभी कोई Project सेव नहीं है।</p>";
+    return;
+  }
+
+  list.innerHTML = "";
+
+  projects.forEach(project => {
+    const item = document.createElement("div");
+    item.style.padding = "12px";
+    item.style.margin = "10px 0";
+    item.style.background = "#091225";
+    item.style.borderRadius = "10px";
+
+    const text = document.createElement("p");
+    text.textContent = project.prompt;
+
+    const use = document.createElement("button");
+    use.textContent = "↩️ Use Prompt";
+    use.onclick = () => {
+      document.getElementById("prompt").value = project.prompt;
+      document.getElementById("message").textContent =
+        "✅ Saved Prompt चुना गया!";
+    };
+
+    const remove = document.createElement("button");
+    remove.textContent = "🗑️ Delete";
+    remove.onclick = () => {
+      const updated = projects.filter(p => p.id !== project.id);
+      localStorage.setItem("indraverseProjects", JSON.stringify(updated));
+      showProjects();
+    };
+
+    item.append(text, use, remove);
+    list.appendChild(item);
+  });
+}
+
+showProjects();
+    
    
 function choosePrompt(text) {
   document.getElementById("prompt").value = text;
