@@ -149,6 +149,7 @@
     
 function saveProject() {
   const prompt = document.getElementById("prompt").value.trim();
+  date: new Date().toLocaleString('en-IN'),
 
   if (!prompt) {
     document.getElementById("message").textContent =
