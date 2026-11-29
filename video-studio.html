@@ -197,7 +197,8 @@ function showProjects() {
     item.style.borderRadius = "10px";
 
     const text = document.createElement("p");
-    text.textContent = project.prompt;
+    text.textContent = project.prompt + " (Saved: " + (project.date || "Unknown") + ")";
+    
 
     const use = document.createElement("button");
     use.textContent = "↩️ Use Prompt";
