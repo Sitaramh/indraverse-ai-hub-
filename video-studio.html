@@ -149,7 +149,7 @@
     
 function saveProject() {
   const prompt = document.getElementById("prompt").value.trim();
-  date: new Date().toLocaleString('en-IN'),
+  
 
   if (!prompt) {
     document.getElementById("message").textContent =
@@ -164,7 +164,7 @@ function saveProject() {
   projects.push({
     id: Date.now(),
     prompt: prompt,
-    date: new Date().toLocaleDateString()
+    date: new Date().toLocaleString('en-IN')
   });
 
   localStorage.setItem("indraverseProjects", JSON.stringify(projects));
